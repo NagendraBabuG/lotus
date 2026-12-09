@@ -1,0 +1,6 @@
+for each exchange(), look for two things: where the peer key comes from and where this side's own public key goes.
+
+encap: the peer key is already available (certificate, loaded file, function argument, received message), and our own public key appears after the exchange, packed into the output, returned, or sent. In ML-KEM those bytes become ct.
+decap: our own public key does not appear after the exchange, because it was already sent earlier (private key passed in, loaded, or stored), and the peer key is taken from the incoming data. In ML-KEM those bytes become ct.
+Neither is visible (wrapper functions, handshakes split across files): use your client/server flag. Client means decap, server means encap.
+In short: you don't ask whether the code has the peer's key, since it always does. You ask whether this code sends its own public key after the exchange. If yes, it encapsulates. If no, it decapsulates.
